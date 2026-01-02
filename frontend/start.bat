@@ -1,0 +1,3 @@
+@echo off
+echo Starting OptiCare Frontend...
+npm run dev
