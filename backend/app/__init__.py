@@ -1,0 +1,1 @@
+# OptiCare AI Backend Application
