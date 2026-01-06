@@ -148,7 +148,7 @@ CREATE TRIGGER update_appointments_updated_at BEFORE UPDATE ON appointments
 INSERT INTO users (email, password_hash, full_name, phone, role, is_admin)
 VALUES (
     'dr.kazi@opticare.com',
-    '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYqgdx.Oy8e', -- OptiCare@2026
+    '$2b$12$jahBLitUDQpbHxaEEDHFouC/a9Gx/f/LBIHDmvZU4UVG3b2.MKexy', -- OptiCare@2026
     'Dr. Kazi',
     '+919876543210',
     'admin',
@@ -159,7 +159,7 @@ VALUES (
 INSERT INTO users (email, password_hash, full_name, phone, role, is_admin)
 VALUES (
     'dr.deepti@opticare.com',
-    '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYqgdx.Oy8e', -- OptiCare@2026
+    '$2b$12$jahBLitUDQpbHxaEEDHFouC/a9Gx/f/LBIHDmvZU4UVG3b2.MKexy', -- OptiCare@2026
     'Dr. Deepti',
     '+919876543211',
     'doctor',

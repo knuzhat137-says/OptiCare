@@ -12,19 +12,29 @@ async def get_current_user(
     db: Client = Depends(get_db)
 ):
     """Get current authenticated user"""
-    token = credentials.credentials
-    token_data = AuthService.decode_access_token(token)
-    
-    # Fetch user from database
-    result = db.table("users").select("*").eq("id", token_data.user_id).execute()
-    
-    if not result.data:
+    try:
+        token = credentials.credentials
+        token_data = AuthService.decode_access_token(token)
+        
+        # Fetch user from database
+        result = db.table("users").select("*").eq("id", token_data.user_id).execute()
+        
+        if not result.data:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="User not found"
+            )
+        
+        return result.data[0]
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"Auth Error: {str(e)}")
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="User not found"
+            detail="Could not validate credentials"
         )
-    
-    return result.data[0]
 
 
 async def get_current_admin(current_user: dict = Depends(get_current_user)):
